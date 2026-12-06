@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FluoroLens</title>
+<meta name="description" content="Technical reviews of PFAS and heavy-metal test reports for food-contact packaging under the EU Packaging Regulation (PPWR). Ermuun Gan-Erdene, chemist, Darmstadt.">
+<style>
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/plex-sans-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(fonts/plex-sans-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(fonts/plex-sans-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/plex-sans-cyrillic-400.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(fonts/plex-sans-cyrillic-500.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(fonts/plex-sans-cyrillic-600.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/plex-sans-cyrillic-ext-400.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(fonts/plex-sans-cyrillic-ext-500.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(fonts/plex-sans-cyrillic-ext-600.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:PlexMono;font-weight:400;font-display:swap;src:url(fonts/plex-mono-latin-400.woff2) format("woff2")}
+@font-face{font-family:PlexMono;font-weight:500;font-display:swap;src:url(fonts/plex-mono-latin-500.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f3,#0f1315);--paper:light-dark(#fbfcfb,#171c1f);--ink:light-dark(#121719,#e7ecec);--mute:light-dark(#55616a,#9ba7ad);--line:light-dark(#cbd3d6,#2d363a);--hl:#e2fa3e;--on-hl:#121719;--pen:light-dark(#c4362a,#ff6d5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Plex,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+:lang(ko){word-break:keep-all}
+h1,h2,h3{font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:18px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--pen);outline-offset:3px;border-radius:4px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.mono{font-family:PlexMono,ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:18px max(5vw,16px);max-width:1280px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-inline-end:auto}
+.tile{width:42px;height:42px;border:1.5px solid var(--ink);border-radius:4px;display:grid;place-items:center;position:relative;font-weight:600;font-size:22px;line-height:1}
+.tile small{position:absolute;top:3px;left:5px;font-size:10px;font-weight:500}
+.brand b{display:block;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.who{display:block;font-size:13px;color:var(--mute)}
+.nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}
+.nav a{text-decoration:none;padding:10px 0}.nav a:hover{text-decoration:underline}
+.langs{display:flex;gap:4px}
+.langs button{font:500 14px/1 Plex,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<header class="top">
+  <a class="brand" href="#top" id="top" aria-label="FluoroLens">
+    <span class="tile" aria-hidden="true"><small>9</small>F</span>
+    <span><b>FluoroLens</b><span class="who">Ermuun Gan-Erdene · <span data-k="role">Chemist</span></span></span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#how" data-k="navHow">How it works</a>
+    <a href="#limits" data-k="navLim">Limits</a>
+    <a href="#about" data-k="navAbout">About</a>
+    <a href="#contact" data-k="navContact">Contact</a>
+  </nav>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="de" aria-pressed="false">DE</button>
+    <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    <button type="button" data-lang="mn" aria-pressed="false">Монгол</button>
+  </div>
+</header>
+
+<style>
+.hero{padding-top:clamp(20px,4vw,48px)}
+.hero h1{font-size:clamp(34px,5.4vw,54px);max-width:17ch;margin-bottom:20px}
+.lead{font-size:clamp(17px,1.6vw,19px);max-width:62ch}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:22px 0 34px}
+.status p{margin:0;font-size:15px;color:var(--mute);max-width:56ch}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500}
+.sheet{margin:0;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:0 32px;align-items:start}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px clamp(14px,2.4vw,28px) 10px;box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(18,23,25,.45)}
+.sh-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;padding-bottom:12px;border-bottom:2px solid var(--ink);font-size:14px}
+.sh-head b{font-size:15px}
+.sh-head span{color:var(--mute)}
+.rep{width:100%;border-collapse:collapse;font-size:15px}
+.rep th{text-align:start;font-weight:500;color:var(--mute);font-size:13px;padding:12px 10px 8px 0;border-bottom:1px solid var(--line)}
+.rep td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.rep td.n{font-family:PlexMono,ui-monospace,monospace;white-space:nowrap}
+.rep tr.flag td{color:var(--on-hl);background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 50%/100% 78%;animation:sweep .22s linear both,ink .22s linear both}
+.rep tr.flag td.bad{color:#a3241a;animation-name:sweep,inkbad}
+.rep tr.flag td:nth-child(1){animation-delay:.5s}.rep tr.flag td:nth-child(2){animation-delay:.72s}.rep tr.flag td:nth-child(3){animation-delay:.94s}.rep tr.flag td:nth-child(4){animation-delay:1.16s}.rep tr.flag td:nth-child(5){animation-delay:1.38s}
+@keyframes sweep{from{background-size:0% 78%}to{background-size:100% 78%}}
+@keyframes ink{from{color:var(--ink)}to{color:var(--on-hl)}}
+@keyframes inkbad{from{color:var(--pen)}to{color:#a3241a}}
+.ring{position:relative;display:inline-block}
+.ring::after{content:"";position:absolute;inset:-7px -11px;border:2px solid var(--pen);border-radius:50%;transform:rotate(-4deg)}
+.ok{color:var(--mute)}
+.bad{color:var(--pen);font-weight:600}
+.pen{margin-top:96px;color:var(--pen);font-size:15.5px;line-height:1.45;position:relative;padding-inline-start:18px;border-inline-start:2px solid var(--pen)}
+.pen b{display:block;margin-bottom:4px}
+.sheet figcaption{grid-column:1;font-size:13px;color:var(--mute);padding-top:10px}
+@media(max-width:860px){.sheet{grid-template-columns:minmax(0,1fr)}.pen{margin-top:18px}.sheet figcaption{grid-row:2}}
+@media(max-width:600px){.rep.stack td,.limits .stack td{padding:3px 0;padding-inline-start:8.5em;border:0}.limits .stack td:last-child{width:auto}.rep tr.flag{background:linear-gradient(var(--hl),var(--hl));padding-inline:8px;margin-inline:-8px;border-radius:4px}.rep tr.flag td{background:none;animation:none}.rep tr{border-bottom:1px solid var(--line)}}
+</style>
+<main>
+<section class="band hero">
+  <div class="wrap">
+    <h1 data-k="h1">Your PFAS lab report, read by a chemist.</h1>
+    <p class="lead" data-k="lead">FluoroLens reviews PFAS and heavy-metal test reports for food-contact packaging against the EU limits in force since 12 August 2026. You get a clear written note: what the report proves, what it leaves open, and which test would close the gap.</p>
+    <div class="status">
+      <a class="cta" href="#contact" data-k="cta">Write to me</a>
+      <p data-k="status">Opening soon. I take orders once my business registration is complete. Until then you can send questions or ask to be told when reviews start.</p>
+    </div>
+    <figure class="sheet">
+      <div class="paper">
+        <div class="sh-head"><b data-k="shTitle">Test report</b><span data-k="shSample">Sample: paper bowl, food contact</span></div>
+        <table class="rep stack" id="rep">
+          <thead><tr><th data-k="thPar">Parameter</th><th data-k="thMet">Method</th><th data-k="thRes">Result</th><th data-k="thLim">EU limit</th><th data-k="thNote">Note</th></tr></thead>
+          <tbody>
+            <tr><td data-k="pTF">Total fluorine</td><td>EN 14582, CIC</td><td class="n">38 mg/kg</td><td class="n">50 mg/kg</td><td class="ok" data-k="below">below limit</td></tr>
+            <tr class="flag"><td>PFOA</td><td>LC-MS/MS</td><td class="n"><span class="ring">&lt; 50 µg/kg</span></td><td class="n">25 µg/kg</td><td class="bad" data-k="notShown">not shown</td></tr>
+            <tr><td>PFHxA</td><td>LC-MS/MS</td><td class="n">12 µg/kg</td><td class="n">25 µg/kg</td><td class="ok" data-k="below">below limit</td></tr>
+            <tr><td data-k="pSum">Sum of targeted PFAS</td><td>LC-MS/MS</td><td class="n">47 µg/kg</td><td class="n">250 µg/kg</td><td class="ok" data-k="below">below limit</td></tr>
+            <tr><td>Pb + Cd + Hg + Cr(VI)</td><td>ICP-MS, IC</td><td class="n">8 mg/kg</td><td class="n">100 mg/kg</td><td class="ok" data-k="below">below limit</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="pen"><b data-k="penT">Reviewer's note</b><span data-k="pen">The lab's limit of quantification (50 µg/kg) is above the 25 µg/kg limit. "&lt; 50" cannot show that PFOA is below 25. Ask the lab for a method with a lower limit of quantification.</span></aside>
+      <figcaption data-k="cap">Example report with made-up values.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.limits table{width:100%;border-collapse:collapse;margin:8px 0 18px}
+.limits th{text-align:start;font-size:13px;font-weight:500;color:var(--mute);padding:10px 16px 10px 0;border-bottom:2px solid var(--ink)}
+.limits td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.limits td:last-child{width:44%}
+.limits td b{font-family:PlexMono,ui-monospace,monospace;font-weight:500;white-space:nowrap;background:var(--hl);color:var(--on-hl);padding:1px 6px;border-radius:3px}
+.small{font-size:15px;color:var(--mute)}
+</style>
+<section class="band limits" id="limits">
+  <div class="wrap">
+    <h2 data-k="limT">The limits a report has to meet</h2>
+    <p data-k="limI">Regulation (EU) 2025/40 (PPWR), Article 5. The PFAS limits apply to food-contact packaging placed on the EU market from 12 August 2026. The heavy-metal limit applies to all packaging.</p>
+    <table class="stack" id="lim">
+      <thead><tr><th data-k="lThW">What is measured</th><th data-k="lThL">Limit</th></tr></thead>
+      <tbody>
+        <tr><td data-k="l1">Any single PFAS (targeted analysis, polymeric PFAS excluded)</td><td><b>&lt; 25 ppb</b> (25 µg/kg)</td></tr>
+        <tr><td data-k="l2">Sum of targeted PFAS (polymeric PFAS excluded, where relevant after breaking down precursors)</td><td><b>&lt; 250 ppb</b> (250 µg/kg)</td></tr>
+        <tr><td data-k="l3">Total PFAS, including polymeric PFAS</td><td><b>&lt; 50 ppm</b> (50 mg/kg). <span data-k="l3v">If total fluorine is above 50 mg/kg, the supplier must be able to show on request how much of it comes from PFAS.</span></td></tr>
+        <tr><td data-k="l4">Lead + cadmium + mercury + chromium(VI), together</td><td><b>≤ 100 mg/kg</b> <span data-k="l4v">for all packaging</span></td></tr>
+      </tbody>
+    </table>
+    <p class="small" data-k="limN">Packaging already on the EU market before 12 August 2026 may stay there. Packaging placed on the market for the first time after that date must meet the limits, even if it was made earlier.</p>
+    <p class="small"><a href="https://eur-lex.europa.eu/eli/reg/2025/40/oj" data-k="limL">Read the regulation on EUR-Lex</a></p>
+  </div>
+</section>
+
+<style>
+.how{border-top:1px solid var(--line)}
+.steps{list-style:none;margin:6px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:6px 40px;padding:20px 0;border-bottom:1px solid var(--line)}
+.steps h3{font-size:21px}
+.steps p{margin:0}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;margin-top:48px}
+.split h3{font-size:22px;margin-bottom:14px}
+.nots{list-style:none;margin:0;padding:0}
+.nots li{position:relative;padding:0 0 12px 30px}
+.nots li::before,.nots li::after{content:"";position:absolute;left:4px;top:.72em;width:14px;height:2px;background:var(--pen);transform:rotate(45deg)}
+.nots li::after{transform:rotate(-45deg)}
+@media(max-width:760px){.steps li,.split{grid-template-columns:minmax(0,1fr)}.split{gap:32px}}
+</style>
+<section class="band how" id="how">
+  <div class="wrap">
+    <h2 data-k="howT">How a review works</h2>
+    <ol class="steps">
+      <li><h3 data-k="s1">You send the report</h3><p data-k="s1t">The lab report as a PDF, plus what the packaging is and where it will be sold. I read reports in English, German, Korean and Mongolian.</p></li>
+      <li><h3 data-k="s2">I check it line by line</h3><p data-k="s2t">Method, limits of quantification, units, which PFAS were measured, how sums were built, and whether the results can show at all that the limits are met.</p></li>
+      <li><h3 data-k="s3">You get a written evaluation</h3><p data-k="s3t">Short and in plain language: what is shown, what is still open, and which test or supplier document would close the gap.</p></li>
+    </ol>
+    <div class="split">
+      <div>
+        <h3 data-k="whoT">For small importers and exporters</h3>
+        <p data-k="whoP">For small teams without their own chemist: importers in the EU, and exporters in Korea, Mongolia and elsewhere who ship food-contact packaging or packed food to Europe.</p>
+        <p data-k="langP">Reviews are written in English, Korean or Mongolian.</p>
+      </div>
+      <div>
+        <h3 data-k="notT">What FluoroLens is not</h3>
+        <ul class="nots">
+          <li data-k="n1">Not a testing lab: an accredited laboratory does the measuring.</li>
+          <li data-k="n2">No certificates.</li>
+          <li data-k="n3">A technical evaluation, not legal advice. For legal questions, please ask a lawyer.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{border-top:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px 40px}
+.facts{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about">
+  <div class="wrap">
+    <h2 data-k="aboutT">About me</h2>
+    <div>
+      <p data-k="aboutP">I am Ermuun Gan-Erdene, a chemist from Mongolia, living in Darmstadt, Germany. I worked in a commercial testing laboratory on coal and mineral samples, with hands-on gas chromatography. I am now studying for a master's degree in materials science and model surfaces on the computer in a university research group.</p>
+      <ul class="facts">
+        <li data-k="f1">B.Sc. Chemistry</li>
+        <li data-k="f2">Gas chromatography</li>
+        <li data-k="f3">Density functional theory</li>
+        <li data-k="f4">English · Korean · Mongolian</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--hl);color:var(--on-hl)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px 56px;align-items:end}
+.contact h2{font-size:clamp(30px,4.4vw,46px)}
+.mailbox{background:#fbfcfb;border:1.5px solid var(--on-hl);border-radius:6px;padding:18px 20px}
+.mailbox span{display:block;font-size:13px;color:#3e4a52;margin-bottom:6px}
+.mailbox a,.mailbox strong{font-size:19px;font-weight:500;overflow-wrap:anywhere}
+.copy{margin-top:12px;font:500 14px Plex,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--on-hl);background:none;color:var(--on-hl);cursor:pointer}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2 data-k="conT">Write to me</h2>
+      <p data-k="conP">Until reviews open I cannot take orders. You are welcome to ask a question, or write "notify me" and I will send you one email when reviews start. Please do not send confidential reports yet.</p>
+    </div>
+    <div class="mailbox">
+      <span data-k="mailL">Email</span>
+      <div id="mail"><a href="mailto:info@fluorolens.com">info@fluorolens.com</a></div>
+      <button class="copy" type="button" id="copy" hidden data-k="copy">Copy address</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.legal{font-size:14.5px;border-top:1px solid var(--line)}
+.legal .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}
+.legal h2{font-size:24px;margin-bottom:12px}
+.legal h3{font-size:16px;margin:18px 0 6px}
+.legal p{margin:0 0 8px}
+.legal .note{grid-column:1/-1;color:var(--mute);margin:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding:22px max(5vw,16px) 36px;max-width:1280px;margin:0 auto;font-size:14px;color:var(--mute)}
+.foot nav{display:flex;gap:18px}
+@media(max-width:760px){.legal .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band legal" id="impressum" aria-label="Impressum and privacy">
+  <div class="wrap">
+    <p class="note" data-k="legalNote">The legal notice and privacy notice are given in German and English.</p>
+    <div lang="de">
+      <h2>Impressum</h2>
+      <p>Angaben gemäß § 5 DDG</p>
+      <p>Ermuun Gan-Erdene<br>FluoroLens, technische Bewertung von Prüfberichten<br>Kranichsteiner Str. 42<br>64289 Darmstadt<br>Deutschland</p>
+      <p>E-Mail: info@fluorolens.com<br>Telefon: +49 163 6995913</p>
+      <h2 id="datenschutz" style="margin-top:30px">Datenschutzerklärung</h2>
+      <h3>Verantwortlicher</h3>
+      <p>Ermuun Gan-Erdene, Kranichsteiner Str. 42, 64289 Darmstadt. Kontakt wie im Impressum.</p>
+      <h3>Hosting</h3>
+      <p>Diese Website wird bei Netlify, Inc. (USA) gehostet. Beim Aufruf verarbeitet der Hoster technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit, aufgerufene Seite und Browser, um die Seite auszuliefern und zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Netlify ist unter dem EU-U.S. Data Privacy Framework zertifiziert; der Vertrag über Auftragsverarbeitung nach Art. 28 DSGVO ist Teil der Nutzungsbedingungen von Netlify.</p>
+      <h3>Kontakt per E-Mail</h3>
+      <p>Wenn Sie mir schreiben, verarbeite ich Ihre Angaben, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b oder f DSGVO). Bitten Sie um eine Benachrichtigung zum Start, sende ich Ihnen dazu eine E-Mail auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie jederzeit widerrufen können. Ich lösche die Daten, sobald sie nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+      <h3>E-Mail-Anbieter</h3>
+      <p>Meine E-Mails werden bei mailbox.org verarbeitet, einem Dienst der Heinlein Hosting GmbH, Schwedter Straße 8/9A, 10119 Berlin.</p>
+      <h3>Keine Cookies, kein Tracking</h3>
+      <p>Diese Seite setzt keine Cookies, nutzt keine Analysewerkzeuge und lädt keine Inhalte von fremden Servern. Die gewählte Sprache wird nur in Ihrem Browser gespeichert und nicht übertragen.</p>
+      <h3>Ihre Rechte</h3>
+      <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO) sowie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, zum Beispiel beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit.</p>
+      <p>Stand: Dezember 2026</p>
+    </div>
+    <div lang="en">
+      <h2>Legal notice</h2>
+      <p>Information under § 5 DDG (German Digital Services Act)</p>
+      <p>Ermuun Gan-Erdene<br>FluoroLens, technical evaluation of test reports<br>Kranichsteiner Str. 42<br>64289 Darmstadt<br>Germany</p>
+      <p>Email: info@fluorolens.com<br>Phone: +49 163 6995913</p>
+      <h2 id="privacy" style="margin-top:30px">Privacy notice</h2>
+      <h3>Controller</h3>
+      <p>Ermuun Gan-Erdene, Kranichsteiner Str. 42, 64289 Darmstadt, Germany. Contact as in the legal notice.</p>
+      <h3>Hosting</h3>
+      <p>This website is hosted by Netlify, Inc. (USA). When you open it, the host processes technically necessary data such as IP address, date and time, the page opened and the browser, to deliver and protect the site. Legal basis: Art. 6(1)(f) GDPR. Netlify is certified under the EU-U.S. Data Privacy Framework, and its data processing agreement under Art. 28 GDPR is part of Netlify's terms.</p>
+      <h3>Contact by email</h3>
+      <p>If you write to me, I process your details to answer you (Art. 6(1)(b) or (f) GDPR). If you ask to be told when reviews start, I send you that email based on your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time. I delete the data when it is no longer needed and no legal retention duty applies.</p>
+      <h3>Email provider</h3>
+      <p>My emails are processed by mailbox.org, a service of Heinlein Hosting GmbH, Schwedter Straße 8/9A, 10119 Berlin, Germany.</p>
+      <h3>No cookies, no tracking</h3>
+      <p>This site sets no cookies, uses no analytics and loads nothing from other servers. Your language choice is stored only in your browser and is not sent anywhere.</p>
+      <h3>Your rights</h3>
+      <p>You have the right of access, rectification, erasure, restriction, data portability and objection (Art. 15 to 21 GDPR), and the right to complain to a data protection authority, for example the Hessian Commissioner for Data Protection and Freedom of Information.</p>
+      <p>As of December 2026</p>
+    </div>
+  </div>
+</section>
+<footer class="foot">
+  <span>FluoroLens · Ermuun Gan-Erdene · Darmstadt</span>
+  <nav aria-label="Legal"><a href="#impressum" data-k="fImp">Legal notice</a><a href="#privacy" data-k="fPriv">Privacy</a></nav>
+</footer>
+
+<script>
+{
+const MAIL = "info@fluorolens.com";
+const T = {
+de:{role:"Chemiker",navHow:"So funktioniert es",navLim:"Grenzwerte",navAbout:"Über mich",navContact:"Kontakt",
+h1:"Ihr PFAS-Prüfbericht, gelesen von einem Chemiker.",
+lead:"FluoroLens bewertet PFAS- und Schwermetall-Prüfberichte für Verpackungen mit Lebensmittelkontakt anhand der EU-Grenzwerte, die seit dem 12. August 2026 gelten. Sie erhalten eine klare schriftliche Einschätzung: was der Bericht belegt, was offen bleibt und welcher Test die Lücke schließt.",
+cta:"Schreiben Sie mir",status:"Start in Kürze. Aufträge nehme ich an, sobald meine Anmeldung abgeschlossen ist. Bis dahin können Sie mir Fragen schreiben oder sich benachrichtigen lassen, wenn es losgeht.",
+shTitle:"Prüfbericht",shSample:"Probe: Papierschale, Lebensmittelkontakt",thPar:"Parameter",thMet:"Methode",thRes:"Ergebnis",thLim:"EU-Grenzwert",thNote:"Hinweis",
+pTF:"Gesamtfluor",pSum:"Summe gezielter PFAS",below:"unter Grenzwert",notShown:"nicht belegt",penT:"Anmerkung des Prüfers",
+pen:"Die Bestimmungsgrenze des Labors (50 µg/kg) liegt über dem Grenzwert von 25 µg/kg. \"< 50\" zeigt nicht, dass PFOA unter 25 liegt. Fragen Sie das Labor nach einer Methode mit niedrigerer Bestimmungsgrenze.",
+cap:"Beispielbericht mit erfundenen Werten.",
+limT:"Die Grenzwerte, die ein Bericht belegen muss",limI:"Verordnung (EU) 2025/40 (PPWR), Artikel 5. Die PFAS-Grenzwerte gelten für Verpackungen mit Lebensmittelkontakt, die ab dem 12. August 2026 in der EU in Verkehr gebracht werden. Der Schwermetall-Grenzwert gilt für alle Verpackungen.",
+lThW:"Was gemessen wird",lThL:"Grenzwert",l1:"Jedes einzelne PFAS (gezielte Analyse, ohne polymere PFAS)",l2:"Summe der gezielt gemessenen PFAS (ohne polymere PFAS, gegebenenfalls nach Abbau von Vorläufern)",l3:"PFAS gesamt, einschließlich polymerer PFAS",l3v:"Liegt das Gesamtfluor über 50 mg/kg, muss der Lieferant auf Anfrage belegen können, wie viel davon aus PFAS stammt.",
+l4:"Blei + Cadmium + Quecksilber + Chrom(VI) zusammen",l4v:"für alle Verpackungen",
+limN:"Verpackungen, die vor dem 12. August 2026 in der EU in Verkehr gebracht wurden, dürfen dort bleiben. Was danach erstmals in Verkehr gebracht wird, muss die Grenzwerte einhalten, auch wenn es früher hergestellt wurde.",limL:"Verordnung auf EUR-Lex lesen",
+howT:"So funktioniert eine Bewertung",s1:"Sie senden den Bericht",s1t:"Den Prüfbericht als PDF, dazu: welche Verpackung es ist und wo sie verkauft wird. Ich lese Berichte auf Englisch, Deutsch, Koreanisch und Mongolisch.",
+s2:"Ich prüfe Zeile für Zeile",s2t:"Methode, Bestimmungsgrenzen, Einheiten, welche PFAS gemessen wurden, wie Summen gebildet wurden und ob die Ergebnisse die Einhaltung der Grenzwerte überhaupt belegen können.",
+s3:"Sie erhalten eine schriftliche Bewertung",s3t:"Kurz und verständlich: was belegt ist, was offen bleibt und welcher Test oder welches Lieferantendokument die Lücke schließt.",
+whoT:"Für kleine Importeure und Exporteure",whoP:"Für kleine Teams ohne eigenen Chemiker: Importeure in der EU und Exporteure in Korea, der Mongolei und anderswo, die Verpackungen mit Lebensmittelkontakt oder verpackte Lebensmittel nach Europa liefern.",
+langP:"Bewertungen schreibe ich auf Englisch, Koreanisch oder Mongolisch.",notT:"Was FluoroLens nicht ist",n1:"Kein Prüflabor: Messungen macht ein akkreditiertes Labor.",n2:"Keine Zertifikate.",n3:"Eine technische Bewertung, keine Rechtsberatung. Für rechtliche Fragen wenden Sie sich bitte an einen Anwalt.",
+aboutT:"Über mich",aboutP:"Ich bin Ermuun Gan-Erdene, Chemiker aus der Mongolei, und lebe in Darmstadt. Ich habe in einem kommerziellen Prüflabor Kohle- und Mineralproben analysiert, mit praktischer Erfahrung in der Gaschromatographie. Jetzt studiere ich im Master Materialwissenschaft und modelliere in einer Forschungsgruppe der Universität Oberflächen am Computer.",
+f1:"B.Sc. Chemie",f2:"Gaschromatographie",f3:"Dichtefunktionaltheorie",f4:"Englisch · Koreanisch · Mongolisch",
+conT:"Schreiben Sie mir",conP:"Bis zum Start nehme ich keine Aufträge an. Sie können mir gern eine Frage schreiben, oder schreiben Sie \"Benachrichtigen\", dann sende ich Ihnen eine E-Mail, sobald Bewertungen möglich sind. Bitte senden Sie noch keine vertraulichen Berichte.",
+mailL:"E-Mail",mailTBA:"wird ergänzt",copy:"Adresse kopieren",copied:"Kopiert",legalNote:"Impressum und Datenschutzerklärung auf Deutsch und Englisch.",fImp:"Impressum",fPriv:"Datenschutz"},
+ko:{role:"화학자",navHow:"진행 방식",navLim:"기준치",navAbout:"소개",navContact:"문의",
+h1:"PFAS 시험 성적서, 화학자가 읽어 드립니다.",
+lead:"FluoroLens는 식품 접촉 포장재의 PFAS 및 중금속 시험 성적서를 2026년 8월 12일부터 시행된 EU 기준치와 비교해 검토합니다. 성적서가 무엇을 입증하는지, 무엇이 아직 불명확한지, 어떤 시험으로 그 공백을 메울 수 있는지 명확한 서면 의견을 드립니다.",
+cta:"문의하기",status:"곧 시작합니다. 사업 등록이 완료되면 의뢰를 받습니다. 그 전에는 질문을 보내 주시거나, 서비스 시작 알림을 요청하실 수 있습니다.",
+shTitle:"시험 성적서",shSample:"시료: 종이 그릇, 식품 접촉용",thPar:"항목",thMet:"분석법",thRes:"결과",thLim:"EU 기준치",thNote:"비고",
+pTF:"총 불소",pSum:"대상 PFAS 합계",below:"기준 이하",notShown:"입증 안 됨",penT:"검토자 메모",
+pen:"시험기관의 정량한계(50 µg/kg)가 기준치 25 µg/kg보다 높습니다. \"< 50\" 결과로는 PFOA가 25 미만임을 입증할 수 없습니다. 정량한계가 더 낮은 분석법을 시험기관에 요청하세요.",
+cap:"가상의 수치로 만든 예시 성적서입니다.",
+limT:"성적서가 충족해야 할 기준치",limI:"규정 (EU) 2025/40 (PPWR) 제5조. PFAS 기준치는 2026년 8월 12일부터 EU 시장에 출시되는 식품 접촉 포장재에 적용됩니다. 중금속 기준치는 모든 포장재에 적용됩니다.",
+lThW:"측정 대상",lThL:"기준치",l1:"개별 PFAS (표적 분석, 고분자 PFAS 제외)",l2:"표적 PFAS 합계 (고분자 PFAS 제외, 필요 시 전구체 분해 후)",l3:"고분자 PFAS를 포함한 총 PFAS",l3v:"총 불소가 50 mg/kg을 넘으면 공급자는 요청 시 그중 PFAS 유래량을 입증할 수 있어야 합니다.",
+l4:"납 + 카드뮴 + 수은 + 6가 크롬 합계",l4v:"모든 포장재",
+limN:"2026년 8월 12일 이전에 이미 EU 시장에 출시된 포장재는 계속 유통될 수 있습니다. 그 이후 처음 출시되는 포장재는 이전에 제조되었더라도 기준치를 충족해야 합니다.",limL:"EUR-Lex에서 규정 원문 보기",
+howT:"검토 진행 방식",s1:"성적서를 보내 주세요",s1t:"PDF 성적서와 함께 포장재 종류와 판매 지역을 알려 주세요. 영어, 독일어, 한국어, 몽골어 성적서를 검토합니다.",
+s2:"한 줄씩 확인합니다",s2t:"분석법, 정량한계, 단위, 측정된 PFAS 종류, 합계 계산 방식, 그리고 결과가 기준 충족을 입증할 수 있는지 확인합니다.",
+s3:"서면 의견을 받으세요",s3t:"짧고 이해하기 쉽게: 입증된 것, 남은 공백, 그리고 그 공백을 메울 시험이나 공급자 문서.",
+whoT:"소규모 수입·수출업체를 위해",whoP:"자체 화학자가 없는 소규모 팀을 위한 서비스입니다: EU의 수입업체, 그리고 식품 접촉 포장재나 포장 식품을 유럽으로 보내는 한국, 몽골 등의 수출업체.",
+langP:"검토 의견은 영어, 한국어 또는 몽골어로 작성합니다.",notT:"FluoroLens가 하지 않는 일",n1:"시험기관이 아닙니다: 측정은 공인 시험기관이 합니다.",n2:"인증서를 발급하지 않습니다.",n3:"기술적 검토이며 법률 자문이 아닙니다. 법률 문제는 변호사와 상담하세요.",
+aboutT:"소개",aboutP:"저는 몽골 출신 화학자 에르문 간에르데네(Ermuun Gan-Erdene)이며 독일 다름슈타트에 살고 있습니다. 상업 시험기관에서 석탄·광물 시료를 분석했고 가스 크로마토그래피 실무 경험이 있습니다. 현재 재료과학 석사 과정에 재학 중이며 대학 연구 그룹에서 표면을 컴퓨터로 모델링하고 있습니다.",
+f1:"화학 학사",f2:"가스 크로마토그래피",f3:"밀도범함수이론",f4:"영어 · 한국어 · 몽골어",
+conT:"문의하기",conP:"서비스 시작 전에는 의뢰를 받지 않습니다. 질문은 언제든 환영합니다. \"알림 요청\"이라고 보내 주시면 검토가 시작될 때 이메일을 한 번 보내 드립니다. 아직 기밀 성적서는 보내지 마세요.",
+mailL:"이메일",mailTBA:"추가 예정",copy:"주소 복사",copied:"복사됨",legalNote:"법적 고지와 개인정보 처리방침은 독일어와 영어로 제공됩니다.",fImp:"법적 고지",fPriv:"개인정보"},
+mn:{role:"Химич",navHow:"Хэрхэн ажилладаг",navLim:"Хязгаар",navAbout:"Миний тухай",navContact:"Холбоо барих",
+h1:"Таны PFAS шинжилгээний тайланг химич уншиж өгнө.",
+lead:"FluoroLens нь хүнстэй харьцах савлагааны PFAS болон хүнд металлын шинжилгээний тайланг 2026 оны 8-р сарын 12-ноос хүчин төгөлдөр болсон ЕХ-ны хязгаартай харьцуулан үнэлдэг. Тайлан юуг нотолж байгаа, юу тодорхойгүй үлдсэн, ямар шинжилгээ тэр дутагдлыг нөхөхийг ойлгомжтой бичгээр хүргэнэ.",
+cta:"Надад бичих",status:"Удахгүй нээгдэнэ. Бүртгэл маань дуусмагц захиалга авна. Тэр болтол асуулт илгээх эсвэл үйлчилгээ эхлэхэд мэдэгдэл авах хүсэлт үлдээж болно.",
+shTitle:"Шинжилгээний тайлан",shSample:"Дээж: цаасан аяга, хүнстэй харьцах",thPar:"Үзүүлэлт",thMet:"Арга",thRes:"Үр дүн",thLim:"ЕХ-ны хязгаар",thNote:"Тайлбар",
+pTF:"Нийт фтор",pSum:"Зорилтот PFAS-ийн нийлбэр",below:"хязгаараас доош",notShown:"нотлогдоогүй",penT:"Шалгагчийн тэмдэглэл",
+pen:"Лабораторийн тоон тодорхойлолтын доод хязгаар (50 µg/kg) нь 25 µg/kg хязгаараас өндөр байна. \"< 50\" гэсэн үр дүн PFOA 25-аас бага гэдгийг нотлохгүй. Лабораториос илүү бага доод хязгаартай аргаар шинжлүүлэхийг хүсээрэй.",
+cap:"Зохиомол утгатай жишээ тайлан.",
+limT:"Тайлан хангах ёстой хязгаарууд",limI:"Журам (EU) 2025/40 (PPWR), 5-р зүйл. PFAS-ийн хязгаар нь 2026 оны 8-р сарын 12-ноос ЕХ-ны зах зээлд гаргаж буй хүнстэй харьцах савлагаанд хамаарна. Хүнд металлын хязгаар бүх савлагаанд хамаарна.",
+lThW:"Юуг хэмждэг",lThL:"Хязгаар",l1:"PFAS тус бүр (зорилтот шинжилгээ, полимер PFAS-ийг оруулахгүй)",l2:"Зорилтот PFAS-ийн нийлбэр (полимер PFAS-гүй, шаардлагатай бол прекурсорыг задалсны дараа)",l3:"Полимер PFAS-ийг оролцуулсан нийт PFAS",l3v:"Нийт фтор 50 mg/kg-аас давбал нийлүүлэгч хүсэлтээр түүний хэд нь PFAS-аас гаралтайг нотлох ёстой.",
+l4:"Хар тугалга + кадми + мөнгөн ус + зургаан валенттай хром, нийлбэр",l4v:"бүх савлагаанд",
+limN:"2026 оны 8-р сарын 12-ноос өмнө ЕХ-ны зах зээлд гарсан савлагаа үргэлжлүүлэн борлогдож болно. Түүнээс хойш анх гаргаж буй савлагаа өмнө үйлдвэрлэгдсэн байсан ч хязгаарыг хангах ёстой.",limL:"Журмыг EUR-Lex дээр унших",
+howT:"Үнэлгээ хэрхэн явагддаг вэ",s1:"Та тайлангаа илгээнэ",s1t:"PDF тайлан, мөн ямар савлагаа, хаана борлуулахыг бичнэ үү. Англи, герман, солонгос, монгол хэл дээрх тайланг уншина.",
+s2:"Би мөр бүрээр шалгана",s2t:"Арга, тоон тодорхойлолтын доод хязгаар, нэгж, ямар PFAS хэмжсэн, нийлбэрийг хэрхэн бодсон, үр дүн нь хязгаарыг хангасныг нотолж чадах эсэх.",
+s3:"Та бичгээр үнэлгээ авна",s3t:"Товч, ойлгомжтой: юу нотлогдсон, юу дутуу үлдсэн, ямар шинжилгээ эсвэл нийлүүлэгчийн баримт бичиг тэр дутагдлыг нөхөх вэ.",
+whoT:"Жижиг импортлогч, экспортлогчдод",whoP:"Өөрийн химичгүй жижиг багуудад: ЕХ-ны импортлогчид, мөн хүнстэй харьцах савлагаа эсвэл савласан хүнсээ Европ руу гаргадаг Солонгос, Монгол болон бусад орны экспортлогчид.",
+langP:"Үнэлгээг англи, солонгос эсвэл монгол хэлээр бичнэ.",notT:"FluoroLens юу биш вэ",n1:"Шинжилгээний лаборатори биш: хэмжилтийг итгэмжлэгдсэн лаборатори хийнэ.",n2:"Гэрчилгээ олгохгүй.",n3:"Энэ бол техникийн үнэлгээ, хуулийн зөвлөгөө биш. Хуулийн асуултаар өмгөөлөгчид хандана уу.",
+aboutT:"Миний тухай",aboutP:"Би Монголоос гаралтай химич Эрмүүн Ган-Эрдэнэ, Германы Дармштадт хотод амьдардаг. Арилжааны шинжилгээний лабораторид нүүрс, эрдсийн дээж шинжилж, хийн хроматографийн практик туршлагатай болсон. Одоо материал судлалын магистрт сурч, их сургуулийн судалгааны бүлэгт гадаргууг компьютераар загварчилж байна.",
+f1:"Химийн бакалавр",f2:"Хийн хроматографи",f3:"Нягтын функционалын онол",f4:"Англи · Солонгос · Монгол",
+conT:"Надад бичих",conP:"Нээгдэх хүртэл захиалга авахгүй. Асуултаа чөлөөтэй бичээрэй, эсвэл \"мэдэгдэл\" гэж бичвэл үнэлгээ эхлэхэд нэг удаа имэйл илгээнэ. Нууц тайлангаа одоохондоо бүү илгээгээрэй.",
+mailL:"Имэйл",mailTBA:"удахгүй нэмнэ",copy:"Хаягийг хуулах",copied:"Хуулсан",legalNote:"Хууль ёсны мэдээлэл болон нууцлалын бодлогыг герман, англи хэлээр өгсөн.",fImp:"Хууль ёсны мэдээлэл",fPriv:"Нууцлал"}
+};
+T.en = {mailTBA:"to be added",copy:"Copy address",copied:"Copied"};
+const nodes = [...document.querySelectorAll("[data-k]")];
+for (const n of nodes) if (!(n.dataset.k in T.en)) T.en[n.dataset.k] = n.textContent;
+const btns = [...document.querySelectorAll(".langs button")];
+const mailBox = document.getElementById("mail");
+const copyBtn = document.getElementById("copy");
+let cur = "en";
+const label = () => {
+  for (const t of document.querySelectorAll("table.stack")) {
+    const hs = [...t.tHead.rows[0].cells].map(c => c.textContent);
+    for (const r of t.tBodies[0].rows) [...r.cells].forEach((c, i) => { c.dataset.l = hs[i] || ""; });
+  }
+};
+const renderMail = () => {
+  mailBox.textContent = "";
+  if (MAIL) {
+    const a = document.createElement("a");
+    a.href = "mailto:" + MAIL; a.textContent = MAIL;
+    mailBox.append(a); copyBtn.hidden = false;
+  } else {
+    const s = document.createElement("strong");
+    s.textContent = T[cur].mailTBA; mailBox.append(s); copyBtn.hidden = true;
+  }
+};
+const apply = lang => {
+  cur = T[lang] ? lang : "en";
+  const d = T[cur];
+  for (const n of nodes) { const v = d[n.dataset.k]; if (v !== undefined) n.textContent = v; }
+  document.documentElement.lang = cur;
+  for (const b of btns) b.setAttribute("aria-pressed", String(b.dataset.lang === cur));
+  label(); renderMail();
+};
+const pick = () => {
+  try { const s = localStorage.getItem("fl-lang"); if (s && T[s]) return s; } catch (e) {}
+  for (const l of navigator.languages || []) { const p = l.slice(0, 2).toLowerCase(); if (T[p]) return p; }
+  return "en";
+};
+for (const b of btns) b.addEventListener("click", () => {
+  apply(b.dataset.lang);
+  try { localStorage.setItem("fl-lang", cur); } catch (e) {}
+});
+copyBtn.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(MAIL); copyBtn.textContent = T[cur].copied; setTimeout(() => { copyBtn.textContent = T[cur].copy; }, 1600); } catch (e) {}
+});
+apply(pick());
+}
+</script>
+</body>
+</html>
